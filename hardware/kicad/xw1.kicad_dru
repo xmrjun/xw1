@@ -1,0 +1,17 @@
+(version 1)
+# Side-push power button sits in a board-edge notch; its vendor land pattern puts
+# the pads ~0.9 mm and the leg slots ~0.05 mm from the notch edge (HX TS34CAZJ
+# datasheet). Re-check notch width against the datasheet before ordering.
+(rule "SW1 in edge notch"
+  (condition "A.Reference == 'SW1'")
+  (constraint edge_clearance (min 0mm)))
+
+# JLC: 0.5 mm between drills of different nets
+(rule "hole to hole, different nets"
+  (condition "A.Net != B.Net")
+  (constraint hole_to_hole (min 0.5mm)))
+
+# power nets never neck down below 0.2 mm (VBUS once ended up 25 mm at 0.15)
+(rule "power min width"
+  (condition "A.NetClass == 'Power'")
+  (constraint track_width (min 0.2mm)))

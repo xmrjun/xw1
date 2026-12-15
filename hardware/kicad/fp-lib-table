@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "xw1")(type "KiCad")(uri "${KIPRJMOD}/lib/xw1.pretty")(options "")(descr "xw1 project footprints"))
+)
